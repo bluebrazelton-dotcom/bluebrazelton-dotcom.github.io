@@ -411,7 +411,7 @@
     if (el) el.textContent = (d.getMonth() + 1) + '/' + d.getDate() + '/' + d.getFullYear();
     // "Last updated" follows the site's last publish (Last-Modified header).
     var lu = new Date(document.lastModified), luEl = document.querySelector('[data-last-updated]');
-    if (luEl && !isNaN(lu)) luEl.textContent = lu.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    if (luEl && !isNaN(lu) && Math.abs(Date.now() - lu.getTime()) >= 60000) luEl.textContent = lu.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     // Only one song plays at a time.
     var players = document.querySelectorAll('.song audio');
     Array.prototype.forEach.call(players, function (a) {

@@ -66,6 +66,8 @@
     if (!els.length || !document.lastModified) return;
     var d = new Date(document.lastModified);
     if (isNaN(d)) return;
+    // No Last-Modified header: browsers report "now". Keep the hand-typed month.
+    if (Math.abs(Date.now() - d.getTime()) < 60000) return;
     var label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     Array.prototype.forEach.call(els, function (el) { el.textContent = label; });
   }
