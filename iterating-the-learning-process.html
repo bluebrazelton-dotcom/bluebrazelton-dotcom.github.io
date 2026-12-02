@@ -106,86 +106,171 @@
 
         <p>There's a catch, though, and any brewer could tell you: at some point you have to bottle it. Iteration has no natural end. Zoom into any draft and there's one more thing to fix, and inside that fix, another one, all the way down. Fractal nitpicking. There's always something that could be improved, especially when the point is to share what you're making. A rough version in someone else's hands will teach you more than a perfect one sitting on your hard drive.</p>
 
-        <figure class="fractal-demo" aria-labelledby="fractal-cap">
-          <svg id="fractal" viewBox="-10 -10 320 360" role="img" aria-label="A snowflake outline that gains more jagged detail with each round of refinement">
-            <path id="fractal-path" fill="var(--accent-tint-soft, #eef4f8)" stroke="var(--accent, #3A4F6E)" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
-            <g id="fractal-stamp" display="none">
-              <rect x="70" y="140" width="160" height="56" rx="6" fill="none" stroke="var(--accent-deep, #2B3E5C)" stroke-width="4" transform="rotate(-12 150 168)"></rect>
-              <text x="150" y="180" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-weight="700" font-size="30" fill="var(--accent-deep, #2B3E5C)" transform="rotate(-12 150 168)">SHIPPED</text>
-            </g>
-          </svg>
-          <div class="fractal-demo__controls">
-            <button type="button" id="fractal-btn" class="fractal-demo__btn">Refine</button>
-            <span id="fractal-status" class="fractal-demo__status" aria-live="polite">Round 0. Looks fine. Could be better.</span>
-          </div>
-          <figcaption id="fractal-cap" class="muted small sans">One more round. Each click adds another layer of detail to the outline, and there is always another layer. Eventually the only useful move left is to bottle it.</figcaption>
-        </figure>
+        <figure class="brew" aria-labelledby="brew-cap">
+  <svg id="brew" viewBox="0 0 400 500" role="img" aria-label="One flat hop cone splits into two joined cones, then four, then a ring of eight, then rings within rings as the beer is brewed, while a running cost total climbs. It ends with a beer label reading Terror Shark, Triple IPA, then a Bottled stamp.">
+    <defs>
+      <g id="hopicon" stroke="#2F421B" stroke-width="4" stroke-linejoin="round">
+        <path d="M0 10 C -2 -6, 4 -18, 16 -24" fill="none" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-15 150 Q-15 173.56 0 188 Q15 173.56 15 150 Z" fill="#B5D47A"/>
+        <path d="M-31 128 Q-31 151.56 -14 166 Q3 151.56 3 128 Z" fill="#A2C963"/>
+        <path d="M-3 128 Q-3 151.56 14 166 Q31 151.56 31 128 Z" fill="#A2C963"/>
+        <path d="M-46 102 Q-46 128.04 -27 144 Q-8 128.04 -8 102 Z" fill="#8DB848"/>
+        <path d="M8 102 Q8 128.04 27 144 Q46 128.04 46 102 Z" fill="#8DB848"/>
+        <path d="M-19 102 Q-19 128.04 0 144 Q19 128.04 19 102 Z" fill="#8DB848"/>
+        <path d="M-58 76 Q-58 103.28 -36 120 Q-14 103.28 -14 76 Z" fill="#9BC25E"/>
+        <path d="M14 76 Q14 103.28 36 120 Q58 103.28 58 76 Z" fill="#9BC25E"/>
+        <path d="M-22 76 Q-22 103.28 0 120 Q22 103.28 22 76 Z" fill="#9BC25E"/>
+        <path d="M-66 50 Q-66 78.52 -42 96 Q-18 78.52 -18 50 Z" fill="#86AE4D"/>
+        <path d="M18 50 Q18 78.52 42 96 Q66 78.52 66 50 Z" fill="#86AE4D"/>
+        <path d="M-24 50 Q-24 78.52 0 96 Q24 78.52 24 50 Z" fill="#86AE4D"/>
+        <path d="M-64 62 C -64 22, -36 6, 0 6 C 36 6, 64 22, 64 62 Q 50 54 34 58 L 0 78 L -34 58 Q -50 54 -64 62 Z" fill="#6E9A35"/>
+        <path d="M-50 40 C -42 22, -24 14, -6 14" fill="none" stroke="#9BC25E" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
+      </g>
+    </defs>
+    <circle id="hub" cx="200" cy="250" r="0" fill="#E3C24A" stroke="#3E5524" stroke-width="3"/>
+    <g id="cone"></g>
+    <g id="label" display="none">
+      <g class="pop">
+        <rect x="55" y="170" width="290" height="170" rx="10" fill="#1F2E45" stroke="#B8862B" stroke-width="4"/>
+        <rect x="65" y="180" width="270" height="150" rx="6" fill="none" stroke="#B8862B" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M150 262 C 168 236, 186 214, 214 200 C 206 222, 208 244, 222 262 Z" fill="#9CCDEE"/>
+        <path d="M120 266 Q 160 254 200 266 T 280 266" fill="none" stroke="#9CCDEE" stroke-width="3" stroke-linecap="round"/>
+        <text x="200" y="300" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-weight="700" font-size="27" letter-spacing="1.5" fill="#F7F2E7">TERROR SHARK</text>
+        <text x="200" y="322" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="600" font-size="13" letter-spacing="3" fill="#B8862B">TRIPLE IPA &#183; 5 GALLONS</text>
+      </g>
+    </g>
+    <g id="stamp" display="none">
+      <g class="pop">
+        <g transform="rotate(-14 200 380)">
+          <rect x="105" y="350" width="190" height="60" rx="6" fill="#F7F2E7" fill-opacity=".9" stroke="#8E2F25" stroke-width="5"/>
+          <text x="200" y="393" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-weight="700" font-size="34" fill="#8E2F25">BOTTLED</text>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div class="ledger" aria-hidden="true">
+    <div class="ledger__total"><span>Spent on this batch</span><span id="total">$0</span></div>
+    <div class="ledger__bar"><div class="ledger__fill" id="fill"></div></div>
+    <div class="ledger__line" id="line">&nbsp;</div>
+  </div>
+  <div class="ctrl"><button id="play" type="button">Brew it</button><button id="pause" type="button" class="ghost" hidden>Pause</button></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <figcaption id="brew-cap">Every round splits the hops again. There is always another round. Eventually you have to bottle it.</figcaption>
+</figure>
 
         <p>The old way, when something went wrong, was to dry-hop it and move on. Now we can just brew it again. Just remember to bottle it eventually.</p>
 
         <style>
-          .fractal-demo { margin: 2.25rem 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--bg-soft); }
-          .fractal-demo svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto; }
-          .fractal-demo__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: center; margin: 1rem 0 .75rem; }
-          .fractal-demo__btn { font: 600 1rem var(--sans); padding: .55rem 1.1rem; border-radius: .4rem; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; min-height: 44px; }
-          .fractal-demo__btn:hover { filter: brightness(1.1); }
-          .fractal-demo__btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
-          .fractal-demo__btn.is-ship { background: transparent; color: var(--accent); }
-          .fractal-demo__status { font: .95rem var(--sans); color: var(--ink-soft); text-align: center; }
-          .fractal-demo figcaption { text-align: center; margin-top: .25rem; }
-        </style>
+  .brew { max-width: 36rem; margin: 1.5rem auto; padding: 1.25rem; border:1px solid #D6CBB4; border-radius:.5rem; background:#EFE6D3; }
+  .brew svg { display:block; width:100%; max-width:21rem; height:auto; margin:0 auto; overflow:visible; }
+  #hub { transition: r .8s ease; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop { from { transform: scale(1.6); opacity:0 } to { transform: none; opacity:1 } }
+  @media (prefers-reduced-motion: reduce) { #hub { transition: none; } .pop { animation: none; } }
+  .ledger { margin: .9rem auto 0; max-width: 21rem; font-size: .9rem; }
+  .ledger__bar { height: .6rem; border-radius: .3rem; background:#D6CBB4; overflow:hidden; }
+  .ledger__fill { height:100%; width:0; background:#B8862B; transition: width .6s ease; }
+  @media (prefers-reduced-motion: reduce) { .ledger__fill { transition:none; } }
+  .ledger__total { display:flex; justify-content:space-between; font-weight:700; margin:.4rem 0 .2rem; font-variant-numeric: tabular-nums; }
+  .ledger__line { color:#4A4740; min-height:1.3em; }
+  .ctrl { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin: .9rem 0 .2rem; }
+  button { font:600 1rem Roboto, sans-serif; padding:.55rem 1.1rem; min-height:44px; border-radius:.4rem; border:2px solid #3A4F6E; background:#3A4F6E; color:#fff; cursor:pointer; }
+  button.ghost { background:transparent; color:#3A4F6E; }
+  button:focus-visible { outline:3px solid #2B3E5C; outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  figcaption { text-align:center; font-size:.85rem; color:#5C574E; margin-top:.5rem; }
+</style>
         <script>
-        (function () {
-          var MAX = 6;
-          var LINES = [
-            'Round 0. Looks fine. Could be better.',
-            'Round 1. Better. But that edge, though.',
-            'Round 2. Now the new edges need edges.',
-            'Round 3. Okay, just one more pass.',
-            'Round 4. You can barely see the difference.',
-            'Round 5. Nobody but you will notice this.',
-            'Round 6. Every edge still has another edge in it. It always will.'
-          ];
-          function koch(n) {
-            var h = Math.sqrt(3) / 2 * 300;
-            var pts = [[0, 85], [300, 85], [150, 85 + h], [0, 85]];
-            for (var r = 0; r < n; r++) {
-              var next = [pts[0]];
-              for (var i = 0; i < pts.length - 1; i++) {
-                var a = pts[i], b = pts[i + 1];
-                var dx = (b[0] - a[0]) / 3, dy = (b[1] - a[1]) / 3;
-                var p1 = [a[0] + dx, a[1] + dy], p3 = [a[0] + 2 * dx, a[1] + 2 * dy];
-                var p2 = [p1[0] + dx * 0.5 + dy * Math.sqrt(3) / 2, p1[1] + dy * 0.5 - dx * Math.sqrt(3) / 2];
-                next.push(p1, p2, p3, b);
-              }
-              pts = next;
-            }
-            return 'M' + pts.map(function (p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join('L') + 'Z';
-          }
-          function init() {
-            var path = document.getElementById('fractal-path'), btn = document.getElementById('fractal-btn'),
-                status = document.getElementById('fractal-status'), stamp = document.getElementById('fractal-stamp');
-            if (!path || !btn) return;
-            var round = 0, shipped = false;
-            path.setAttribute('d', koch(0));
-            btn.addEventListener('click', function () {
-              if (shipped) {
-                round = 0; shipped = false; stamp.setAttribute('display', 'none');
-                path.setAttribute('d', koch(0)); btn.textContent = 'Refine'; btn.classList.remove('is-ship');
-                status.textContent = LINES[0]; return;
-              }
-              if (round < MAX) {
-                round++; path.setAttribute('d', koch(round)); status.textContent = LINES[round];
-                if (round === MAX) { btn.textContent = 'Okay. Bottle it.'; btn.classList.add('is-ship'); }
-                return;
-              }
-              shipped = true; stamp.setAttribute('display', 'inline'); btn.textContent = 'Brew another batch';
-              status.textContent = 'Shipped. Not perfect. Out in the world, which is the point.';
-            });
-          }
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-        })();
-        </script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var STEPS=[
+    {cost:55, line:'Round 0: malt extract and yeast. One respectable hop. $55'},
+    {cost:35, line:'Round 1: more malt extract. It\u2019s a triple now. +$35'},
+    {cost:20, line:'Round 2: every New Zealand hop in town. +$20'},
+    {cost:30, line:'Round 3: dry hop, grapefruit and sauv blanc. +$30'},
+    {cost:0,  line:'Round 4: a festival deadline. Free, and somehow the most expensive part. +$0'}
+  ];
+  var MAXTOTAL=STEPS.reduce(function(a,s){return a+s.cost;},0), PINTS=40;
+  var CX=200, CY=250, N=24, hops=[];
+  function ring(n,r0,s,off){ var out=[]; for(var i=0;i<n;i++) out.push([360*i/n+(off||0), r0, s]); return out; }
+  // each config: list of [rotationDeg, stemDistance, scale]; rotation 0 = tip pointing down
+  var CONFIG=[
+    null,
+    ring(2,16,.95,0),
+    ring(4,26,.82,45),
+    ring(8,38,.72,0),
+    ring(8,96,.47,0).concat(ring(8,50,.27,22.5)).concat(ring(8,24,.13,0))
+  ];
+  var REDUCED=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(h){ var c=h._c; h.setAttribute('transform','translate('+CX+' '+CY+') rotate('+c[0].toFixed(2)+') translate(0 '+c[1].toFixed(2)+') scale('+Math.max(.001,c[2]).toFixed(4)+')'); h.setAttribute('opacity',c[3].toFixed(3)); }
+  var anim=null;
+  function animateTo(targets){ // targets[i] = [rot,r0,scale,opacity]
+    if(anim) cancelAnimationFrame(anim);
+    var from=hops.map(function(h){return h._c.slice();}), t0=performance.now(), D=REDUCED?0:1100;
+    function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+    function frame(now){
+      var k=D?Math.min(1,(now-t0)/D):1, e=ease(k);
+      hops.forEach(function(h,i){ var f=from[i], t=targets[i]; h._c=[f[0]+(t[0]-f[0])*e, f[1]+(t[1]-f[1])*e, f[2]+(t[2]-f[2])*e, f[3]+(t[3]-f[3])*Math.min(1,e*1.6)]; apply(h); });
+      if(k<1) anim=requestAnimationFrame(frame);
+    }
+    anim=requestAnimationFrame(frame);
+  }
+  var cone=document.getElementById('cone'),label=document.getElementById('label'),stamp=document.getElementById('stamp');
+  var total=document.getElementById('total'),fill=document.getElementById('fill'),line=document.getElementById('line'),live=document.getElementById('live');
+  var play=document.getElementById('play'),pause=document.getElementById('pause');
+  var step=-1,spent=0,timer=null,paused=false,phase='idle';
+  for(var i=0;i<N;i++){ var u=document.createElementNS(NS,'g'); var src=document.getElementById('hopicon'); ['stroke','stroke-width','stroke-linejoin'].forEach(function(a){u.setAttribute(a,src.getAttribute(a));}); for(var j=0;j<src.childNodes.length;j++) u.appendChild(src.childNodes[j].cloneNode(true)); u._c=[0,0,.001,0]; apply(u); cone.appendChild(u); hops.push(u); }
+  var hub=document.getElementById('hub');
+  function drawRound(r){
+    var targets;
+    if(r===0){ targets=hops.map(function(h,i){ return i===0?[0,-128,1.45,1]:[0,0,.001,0]; }); hub.setAttribute('r',0); }
+    else {
+      var cfg=CONFIG[r];
+      targets=hops.map(function(h,i){
+        if(i<cfg.length){ var c=cfg[i]; if(h._c[3]<.01){ h._c=[c[0],0,.05,0]; } return [c[0],c[1],c[2],1]; }
+        return [h._c[0],h._c[1],h._c[2],0];
+      });
+      hub.setAttribute('r', r===1?7:r===2?11:r===3?15:9);
+    }
+    animateTo(targets);
+  }
+  function money(n){return '$'+n.toFixed(0);}
+  function next(){
+    if(paused) return;
+    if(phase==='rounds'){
+      step++;
+      if(step<STEPS.length){
+        drawRound(step); spent+=STEPS[step].cost;
+        total.textContent=money(spent); fill.style.width=(spent/MAXTOTAL*100)+'%';
+        line.textContent=STEPS[step].line; live.textContent=STEPS[step].line+'. Total '+money(spent)+'.';
+        timer=setTimeout(next, step===STEPS.length-1?2000:1700); return;
+      }
+      phase='label'; label.setAttribute('display','inline');
+      line.textContent='Terror Shark. Triple IPA. Five gallons.'; live.textContent='Label: Terror Shark, Triple IPA.';
+      timer=setTimeout(next,3200); return;
+    }
+    if(phase==='label'){
+      phase='done'; stamp.setAttribute('display','inline');
+      var per=(Math.round(MAXTOTAL*100/PINTS)/100).toFixed(2);
+      line.textContent=money(MAXTOTAL)+' ÷ '+PINTS+' pints = $'+per+' a pint. Served free with admission.';
+      live.textContent='Bottled. '+line.textContent;
+      play.textContent='Brew another batch'; play.hidden=false; pause.hidden=true;
+    }
+  }
+  function start(){
+    clearTimeout(timer); step=-1; spent=0; paused=false; phase='rounds';
+    label.setAttribute('display','none'); stamp.setAttribute('display','none');
+    fill.style.width='0'; total.textContent='$0';
+    play.hidden=true; pause.hidden=false; pause.textContent='Pause'; next();
+  }
+  play.addEventListener('click',start);
+  pause.addEventListener('click',function(){
+    if(!paused){ paused=true; clearTimeout(timer); pause.textContent='Resume'; }
+    else { paused=false; pause.textContent='Pause'; next(); }
+  });
+  drawRound(0);
+})();
+</script>
 
         <hr class="rule">
 
