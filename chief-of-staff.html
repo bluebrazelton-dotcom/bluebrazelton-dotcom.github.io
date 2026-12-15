@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A starter AI workspace for faculty and academic professionals, alone or as a small team. Answer six questions and copy a chief of staff file, a context file and team rules into the AI tool you already have.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blue Brazelton">
+<meta property="og:title" content="Design your own AI chief of staff">
+<meta property="og:description" content="A starter AI workspace for faculty and academic professionals, alone or as a small team. Answer six questions and copy the files into the AI tool you already have.">
+<meta property="og:url" content="https://www.bluebrazelton.com/chief-of-staff.html">
+<meta property="og:image" content="https://www.bluebrazelton.com/og/og-chief-of-staff.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Design your own AI chief of staff. A starter AI workspace for faculty and academic professionals. bluebrazelton.com/chief-of-staff">
+<meta name="twitter:card" content="summary_large_image">
+<title>Design your own AI chief of staff — Blue Brazelton</title>
+<link rel="canonical" href="https://www.bluebrazelton.com/chief-of-staff.html">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css?v=11" />
+<script src="/mode.js"></script>
+<style>
+  /* Starter AI workspace builder (Dec 2026). Every rule is scoped to .cos
+     so nothing here reaches the site header, nav or footer.
+     Light: Slate + Parchment/Ink, Terracotta-text (#85462E) for rungs and step rules.
+     Dark (html[data-mode="dark"], set by /mode.js): night card panels, Parchment text,
+     Sky links, Terracotta-on-dark (#E0997A). */
+  .cos {
+    --c-card: #FFFFFF;
+    --c-field: #FFFDF8;
+    --c-pre: #F6F1E5;
+    --c-acc: #85462E;
+    --c-link: var(--slate);
+    --c-sel: #E7EEF6;
+    --c-btn-bg: var(--slate);
+    --c-btn-fg: var(--parchment);
+  }
+  @media screen {
+    html[data-mode="dark"] .cos {
+      --c-card: #2A3A52;
+      --c-field: #1F2B3D;
+      --c-pre: #1F2B3D;
+      --c-acc: #E0997A;
+      --c-link: var(--sky);
+      --c-sel: #1F2B3D;
+      --c-btn-bg: var(--sky);
+      --c-btn-fg: #1F2B3D;
+    }
+  }
+  .cos [hidden] { display: none !important; }
+  .cos * { box-sizing: border-box; min-width: 0; }
+  .cos p { max-width: none; }
+  .cos a { color: var(--c-link); }
+  .cos .measure-wide { max-width: 46rem; }
+  .cos .page-head .lead + p { margin-top: 1rem; }
+  .cos .page-head h1 { text-wrap: balance; }
+  .cos #levels { scroll-margin-top: 6rem; }
+
+  /* Builder ------------------------------------------------------- */
+  .cos-wide { width: 100%; max-width: 76rem; margin: 2.25rem auto 0; padding: 0 var(--gutter); }
+  .cos-builder { background: var(--slate); border-radius: 12px; padding: clamp(12px, 2.2vw, 24px); }
+  .cos-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; }
+  @media (max-width: 860px) { .cos-grid { grid-template-columns: minmax(0, 1fr); } }
+  .cos-panel { background: var(--c-card); color: var(--ink); border-radius: 10px; padding: clamp(16px, 2.4vw, 26px); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+  .cos fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  .cos legend, .cos label { font-weight: 700; display: block; margin-bottom: 4px; }
+  .cos .hint { font-weight: 400; color: var(--ink-soft); font-size: 14px; display: block; }
+  .cos input[type=text], .cos textarea, .cos select {
+    width: 100%; font-family: inherit; font-size: 16px; line-height: 1.4; padding: 10px 12px;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--c-field); color: var(--ink);
+  }
+  .cos textarea { min-height: 108px; resize: vertical; field-sizing: content; }
+  .cos .field { margin-bottom: 14px; }
+  .cos .mode { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cos .mode label { display: flex; align-items: center; gap: 8px; border: 2px solid var(--rule); border-radius: 999px; padding: 9px 16px; min-height: 44px; cursor: pointer; margin: 0; }
+  .cos .mode input { accent-color: var(--slate); width: 18px; height: 18px; }
+  html[data-mode="dark"] .cos .mode input { accent-color: var(--sky); }
+  .cos .mode label:has(input:checked) { border-color: var(--c-link); background: var(--c-sel); }
+  .cos .sample { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .cos button { font: 700 16px/1 var(--sans); min-height: 44px; padding: 0 18px; border-radius: 6px; border: 2px solid var(--c-link); background: transparent; color: var(--c-link); cursor: pointer; }
+  .cos button.primary, .cos .tabs button[aria-selected=true] { background: var(--c-btn-bg); color: var(--c-btn-fg); border-color: var(--c-btn-bg); }
+  .cos button:focus-visible, .cos input:focus-visible, .cos textarea:focus-visible, .cos select:focus-visible,
+  .cos a:focus-visible, .cos pre:focus-visible, .cos .mode label:has(input:focus-visible) { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .cos .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cos .out { display: flex; flex-direction: column; }
+  .cos .out h2 { font-size: 22px; margin: 0 0 6px; }
+  .cos .out p { margin: 0 0 12px; color: var(--ink-soft); }
+  .cos pre {
+    white-space: pre-wrap; overflow-wrap: anywhere; background: var(--c-pre); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 6px; padding: 14px; font: 15px/1.5 var(--sans); margin: 0 0 12px; overflow: auto;
+  }
+  .cos .out pre { flex: 1 1 0; min-height: 320px; }
+  @media (max-width: 860px) { .cos .out pre { flex: none; max-height: 520px; } }
+  .cos .copyrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .cos .status { font-size: 14px; color: var(--ink-soft); }
+
+  /* Lower sections ------------------------------------------------ */
+  .cos-section { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
+  .cos-section h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 0 0 0.6rem; }
+  .cos-section .intro { max-width: 46rem; color: var(--ink-soft); margin: 0 0 1.4rem; }
+  .cos .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 760px) { .cos .steps { grid-template-columns: minmax(0, 1fr); } }
+  .cos .steps > div { border-top: 4px solid var(--c-acc); padding-top: 12px; }
+  .cos .steps h3, .cos .rules h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  .cos .steps p, .cos .rules p { margin: 0; }
+  .cos .ladder-wrap { background: var(--bg-soft); border-radius: 12px; padding: clamp(16px, 3vw, 32px); }
+  html[data-mode="dark"] .cos .ladder-wrap { background: transparent; border: 1px solid var(--rule); }
+  .cos .ladder { display: grid; max-width: 900px; list-style: none; margin: 0; padding: 0; }
+  .cos .rung { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: stretch; margin: 0; }
+  .cos .seg { position: relative; border-inline: 6px solid var(--c-link); min-height: 100%; }
+  .cos .seg::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; background: var(--c-acc); border-radius: 2px; }
+  .cos .rung:first-child .seg { border-top-left-radius: 6px; border-top-right-radius: 6px; }
+  .cos .rung .txt { background: var(--c-card); border-radius: 8px; padding: 14px 18px; margin-block: 8px; }
+  .cos .rung b { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--c-acc); display: block; }
+  .cos .start { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--c-link); }
+  @media (max-width: 600px) { .cos .rung { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; } }
+  .cos .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+  @media (max-width: 760px) { .cos .rules { grid-template-columns: minmax(0, 1fr); } }
+  .cos .cta { background: var(--slate); color: var(--parchment); border-radius: 12px; padding: clamp(20px, 4vw, 40px); }
+  .cos .cta h2 { color: var(--parchment); }
+  .cos .cta p { color: #E6DCC7; max-width: 46rem; }
+  .cos .cta p:last-child { margin-bottom: 0; }
+  .cos .cta a { color: var(--sky); font-weight: 700; text-decoration-color: var(--sky); }
+  .cos .cta a:focus-visible { outline-color: var(--sky); }
+  @media (prefers-reduced-motion: reduce) { .cos * { transition: none !important; } }
+  @media print {
+    .cos-builder, .cos .cta { background: #fff; color: var(--ink); border: 1px solid var(--rule); }
+    .cos .cta h2, .cos .cta p { color: var(--ink); }
+    .cos button, .cos .copyrow { display: none; }
+  }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body data-theme="warm" data-accent="warmblue" data-type="editorial">
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="/index.html"><img class="brand__owl" src="/favicon.svg" alt="" width="34" height="34" />Blue Brazelton</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/research.html">Research</a>
+      <a href="/writing.html">Writing</a>
+      <a href="/aegis.html">Aegis / MAPS</a>
+      <a href="/workshop.html">Workshop</a>
+      <a href="/cv.html">CV</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); document.querySelector('.nav').classList.toggle('is-open');">☰</button>
+  </div>
+</header>
+
+<main class="cos">
+  <div class="shell">
+    <header class="page-head page-head--owl">
+      <div>
+        <span class="eyebrow">Starter AI workspace</span>
+        <h1>Design your own AI chief of staff</h1>
+        <p class="lead">A starter AI workspace for faculty and academic professionals, alone or as a small team. Start from your habits and what derails you, not from the tool. Answer six questions and copy the files into the AI tool you already have: Claude, ChatGPT, Gemini or Copilot.</p>
+        <p class="measure-wide">This is the first step, not the whole build. One file won't give you a complete chief of staff. The <a href="#levels">ladder below</a> shows the rungs you can climb over time, and none of them are required. How far you go is up to you, which is the whole point of a system built around one person.</p>
+      </div>
+      <div class="page-head__owl" aria-hidden="true">
+        <img class="page-head__owl--light" src="/owl-slate.svg" alt="" width="114" height="102">
+        <img class="page-head__owl--dark" src="/owl-parchment.svg" alt="" width="114" height="102">
+      </div>
+    </header>
+  </div>
+
+  <div class="cos-wide">
+    <section class="cos-builder" aria-label="Build your files">
+      <div class="cos-grid">
+        <form class="cos-panel" id="f" autocomplete="off">
+          <p class="sample"><span id="samplenote">Filled in with sample answers. Replace them with yours.</span><button type="button" id="clear">Clear all</button></p>
+          <fieldset>
+            <legend>Who is this for?</legend>
+            <div class="mode">
+              <label><input type="radio" name="mode" id="m-solo" value="solo" checked> Just me</label>
+              <label><input type="radio" name="mode" id="m-team" value="team"> A small team</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="role">Your role<span class="hint">What you do and what your week holds.</span></label>
+            <input type="text" id="role"></div>
+          <div class="field"><label for="project">The project you keep not starting</label>
+            <input type="text" id="project"></div>
+          <div class="field"><label for="step">The one tedious step in front of it</label>
+            <input type="text" id="step"></div>
+          <div class="field"><label for="habits">When and how you actually get work done<span class="hint">Your real habits, not the ones you wish you had.</span></label>
+            <textarea id="habits"></textarea></div>
+          <div class="field"><label for="frust">What usually derails you<span class="hint">Including what annoyed you about tools you've tried before.</span></label>
+            <textarea id="frust"></textarea></div>
+          <div class="field"><label for="nudge">How you want to be nudged</label>
+            <select id="nudge">
+              <option value="one">One next step at a time, never a list</option>
+              <option value="morning">A short plan at the start of my work block</option>
+              <option value="weekly">A weekly review: what moved, what stalled, what's next</option>
+              <option value="ask">Only when I ask</option>
+            </select></div>
+          <div class="team-only" hidden>
+            <div class="field"><label for="team">Who's on the team and what each person owns</label>
+              <textarea id="team"></textarea></div>
+            <div class="field"><label for="where">Where shared files live<span class="hint">Use the tool and storage your institution approves for this kind of data.</span></label>
+              <input type="text" id="where"></div>
+          </div>
+        </form>
+
+        <div class="cos-panel out" aria-live="polite">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" id="t-pm" aria-selected="true" aria-controls="o">Chief of staff file</button>
+            <button type="button" role="tab" id="t-ctx" aria-selected="false" aria-controls="o">Context file</button>
+            <button type="button" role="tab" id="t-rules" aria-selected="false" aria-controls="o" class="team-only" hidden>Team rules</button>
+          </div>
+          <h2 id="oh">Chief of staff file</h2>
+          <p id="op">Paste this in as the instructions for a project or custom assistant.</p>
+          <pre id="o" tabindex="0"></pre>
+          <div class="copyrow"><button type="button" class="primary" id="copy">Copy this file</button><span class="status" id="st" role="status"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="shell">
+    <section class="cos-section">
+      <h2>Start from your habits, not the tool</h2>
+      <p class="intro">Most AI setups fail the same way: they're built for the person we wish we were. A chief of staff earns its keep when it plans around how you really work and catches the moments that usually stall you.</p>
+      <div class="steps">
+        <div><h3>Name the stuck project</h3><p>Pick the one you keep not starting, then the single tedious step standing in front of it. That step is the chief of staff's first job.</p></div>
+        <div><h3>Describe the real you</h3><p>When you work, what you avoid, what annoyed you last time. Those answers go into the file as instructions, so the assistant works with them instead of against them.</p></div>
+        <div><h3>Ask for one next step</h3><p>A good chief of staff gives you the smallest next move and makes restarting easy. Skipping a week isn't failure; picking it back up is the design.</p></div>
+      </div>
+    </section>
+
+    <section class="cos-section" id="levels">
+      <h2>Climb only when you need to</h2>
+      <p class="intro">Start at the bottom. Rung 1 is a sandbox: enough structure to begin. Climb a rung only when your work asks for it. Most people never need rung 4, and that's fine.</p>
+      <div class="ladder-wrap">
+        <ol class="ladder" aria-label="The ladder, from the top rung down to where you start">
+          <li class="rung"><div class="seg" aria-hidden="true"></div><div class="txt"><b>Rung 4</b>Add a second agent and written guardrails: approvals in the files, and a regular check for drift.</div></li>
+          <li class="rung"><div class="seg" aria-hidden="true"></div><div class="txt"><b>Rung 3</b>Add a connector and a scheduled task: one folder, not your whole drive; one date it runs on, not one you have to remember.</div></li>
+          <li class="rung"><div class="seg" aria-hidden="true"></div><div class="txt"><b>Rung 2</b>Add a skill: write down one procedure you repeat, like a rubric pass or a report format, so it runs the same way every time.</div></li>
+          <li class="rung"><div class="seg" aria-hidden="true"></div><div class="txt"><b>Rung 1 <span class="start">Start here</span></b>One chief of staff file and one context file, aimed at one tedious step. Buildable today with the tool you already have.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cos-section">
+      <h2>Four privacy rules</h2>
+      <p class="intro">These matter more for agents than for chat, and more for teams than for one person.</p>
+      <div class="rules">
+        <div><h3>Classify before you connect</h3><p>Know your institution's data levels. Keep anything above what a tool is approved for out of it.</p></div>
+        <div><h3>Match the tool to the data</h3><p>A personal account gets no institutional data. Institutional work goes in the tool your institution licenses.</p></div>
+        <div><h3>Scope connectors narrowly</h3><p>One project folder, not the whole drive or the inbox.</p></div>
+        <div><h3>Approve before it acts</h3><p>Agents draft; a person says yes before anything is written, sent or deleted. Content an agent reads can carry instructions of its own.</p></div>
+      </div>
+    </section>
+
+    <section class="cos-section cta" id="work-with-me">
+      <h2>Want help building yours?</h2>
+      <p>I work with individual faculty and small academic teams to build these. We start with a conversation about how you actually work and what keeps stalling, then build rung 1 together on your real project, in the tools you're already allowed to use.</p>
+      <p><a href="/contact.html">Get in touch through the contact page</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <div>
+      <span>Blue Brazelton</span>
+      <span class="muted"> &middot; Starter AI workspace</span>
+    </div>
+    <div>
+      <a href="/contact.html">Contact</a>
+      <span class="muted"> &middot; </span>
+      <a href="/cv.html">CV</a>
+      <span class="muted"> &middot; </span>
+      <a href="https://www.linkedin.com/in/bluebrazelton/">LinkedIn</a>
+      <span class="muted"> &middot; Last updated <span data-last-updated>December 2026</span> </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='starter-workspace-v1';
+const fields=['role','project','step','habits','frust','nudge','team','where'];
+const sample={mode:'solo',
+ role:'Associate professor in an online graduate program; three courses this term and one committee',
+ project:'Redesigning my research methods course for next fall',
+ step:'Pulling the outcomes and readings from three old syllabi into one list',
+ habits:'I do my best thinking early, before email. I work in bursts of 60 to 90 minutes, and I write better after talking an idea through.',
+ frust:'I start too many things at once. Long to-do lists make me freeze. The last tool I tried wanted me to update it every day, and I stopped after a week.',
+ nudge:'one',
+ team:'Me: course lead and final say. Dana: instructional designer, owns the Canvas build. Luis: teaching assistant, owns the feedback summary.',
+ where:'Our department’s shared drive, using the AI tool our university licenses'};
+const nudges={one:'Give me one next step at a time, never a list.',
+ morning:'At the start of a work block, give me a short plan: one main task and at most two small ones.',
+ weekly:'Once a week, run a short review with me: what moved, what stalled, and the one next step for each project.',
+ ask:'Only check in when I ask. When I do, start with the single most useful next step.'};
+let tab='pm';
+const v=id=>($(id).value||'').trim();
+const or=(s,f)=>s||f;
+function mode(){return $('m-team').checked?'team':'solo'}
+function pm(){
+ const t=mode()==='team';
+ return [
+ t?`You are the chief of staff for our team. Your job: help us decide what matters next, keep our context, and keep "${or(v('project'),'our project')}" from stalling.`
+  :`You are my chief of staff. Your job: help me decide what matters next, keep my context, and keep "${or(v('project'),'my project')}" from stalling.`,
+ '',
+ `Who I am: ${or(v('role'),'(describe your role)')}`,
+ t?`Who's on the team: ${or(v('team'),'(list each person and what they own)')}`:'',
+ '',
+ `Work with my habits: ${or(v('habits'),'(when and how you actually work)')} Plan around these. Don't ask me to become a different person.`,
+ `Work around what derails me: ${or(v('frust'),'(what usually stalls you)')} When you see one of these coming, name it and offer the smallest next step.`,
+ `How to nudge me: ${nudges[$('nudge').value]}`,
+ '',
+ 'How to work:',
+ '- Ask me up to three questions before you suggest a plan.',
+ '- If I skip a day or a week, help me restart. Don’t scold and don’t rebuild the plan.',
+ t?'- Keep the shared context file as the source of truth. Tell me when something in it looks out of date.':'- Keep the context file as the source of truth. Tell me when something in it looks out of date.',
+ '',
+ 'Guardrails:',
+ '- Propose, never act. Nothing is sent, saved or deleted without '+(t?'the project lead’s yes.':'my yes.'),
+ '- Use only the files I give you. If you don’t know, say so. Never guess a number, date or citation.',
+ t?'- No student records or other restricted data. We use only the tool our institution approves for this work.':'',
+ '',
+ `Your first job: help me get through this step: ${or(v('step'),'(the one tedious step)')}`
+ ].filter((l,i,a)=>!(l===''&&a[i-1]==='')).filter(l=>l!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+function ctx(){
+ const t=mode()==='team';
+ return [
+ `Project: ${or(v('project'),'(name and one-line goal)')}`,
+ 'Where it stands: (what is done, what is not)',
+ 'Decisions so far: (the choices you don’t want re-argued)',
+ t?`Who owns what: ${or(v('team'),'(each person and their part)')}`:'',
+ `Files it may use: ${t?or(v('where'),'(the shared folder)'):'(list them)'}`,
+ `Next step: ${or(v('step'),'(the very next thing)')}`,
+ '',
+ t?'Update this file at the end of every working session. One person owns it.':'Update this file at the end of every working session.'
+ ].filter(l=>l!=='').join('\n').replace('\nUpdate','\n\nUpdate');
+}
+function rules(){
+ return [
+ '1. One shared context file, with one owner who keeps it current.',
+ '2. One shared chief of staff file. Each person can keep their own personal assistant on top of it.',
+ `3. Institutional work stays in institutional tools: ${or(v('where'),'(the approved tool and storage)')}. No personal accounts, no student records.`,
+ '4. Approve before it acts. Name who says yes for each kind of change.',
+ '5. Once a week, spend ten minutes on what the chief of staff got wrong, and fix the file, not the person.'
+ ].join('\n');
+}
+const info={pm:['Chief of staff file','Paste this in as the instructions for a project or custom assistant.'],
+ ctx:['Context file','Attach this as a file, and update it at the end of each session.'],
+ rules:['Team rules','Agree on these together before anyone connects a folder.']};
+function render(){
+ const t=mode()==='team';
+ document.querySelectorAll('.team-only').forEach(e=>e.hidden=!t);
+ if(!t&&tab==='rules')tab='pm';
+ [['pm','t-pm'],['ctx','t-ctx'],['rules','t-rules']].forEach(([k,id])=>$(id).setAttribute('aria-selected',String(k===tab)));
+ $('oh').textContent=info[tab][0];$('op').textContent=info[tab][1];
+ $('o').textContent=tab==='pm'?pm():tab==='ctx'?ctx():rules();
+ $('st').textContent='';
+}
+function save(){try{const d={mode:mode()};fields.forEach(f=>d[f]=$(f).value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(d){$('m-team').checked=d.mode==='team';$('m-solo').checked=d.mode!=='team';fields.forEach(f=>{if(d[f]!==undefined)$(f).value=d[f]})}
+let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+load(d||sample);
+if(d)$('samplenote').textContent='Your answers are saved in this browser only.';
+$('f').addEventListener('input',()=>{save();render();$('samplenote').textContent='Your answers are saved in this browser only.'});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('clear').addEventListener('click',()=>{fields.forEach(f=>{if(f!=='nudge')$(f).value=''});$('nudge').value='one';save();render();$('samplenote').textContent='Cleared. Your answers are saved in this browser only.';$('role').focus()});
+$('t-pm').addEventListener('click',()=>{tab='pm';render()});
+$('t-ctx').addEventListener('click',()=>{tab='ctx';render()});
+$('t-rules').addEventListener('click',()=>{tab='rules';render()});
+$('copy').addEventListener('click',async()=>{
+ const txt=$('o').textContent;
+ try{await navigator.clipboard.writeText(txt);$('st').textContent='Copied.'}
+ catch(e){const r=document.createRange();r.selectNodeContents($('o'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('st').textContent='Selected. Press Ctrl+C or Cmd+C to copy.'}
+});
+render();
+}
+</script>
+<script data-goatcounter="https://bluebrazelton.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
